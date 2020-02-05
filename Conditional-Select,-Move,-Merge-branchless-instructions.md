@@ -19,6 +19,50 @@ Note that the condition could be in a register or could be in condition codes. I
           CSEL.LT dest := IF flags.N  THEN src0 ELSE src1
 ~~~
 
+## Where and what the conditions?
+Many instruction set proposals argue about exactly what conditions should be tested. Especially those the test register values.
+* zero / nonzero
+  * requires ORing all bits
+  * C compatible
+* most significant bit / sign bit
+  * essentially a <0 test, assuming the operand is signed
+  * single bit
+* least significant bit
+  * i.e. parity
+  * single bit
+* all 0s / all 1s
+  * multi-bit
+  * "compatible" with [[AND-ANDNOT-OR implementations of conditional select]]
+
+Such discussions often are circular: 
+* they might start off with the C compatible Z/NZ form
+* try to save hardware by going to one of the single bit forms
+* imagine that possibly they should define more than one form:
+   * the abbreviations Z/NZ, LEZ/GTZ, LTZ/GEZ apply to both register and flag conditions
+   * symmetry requires that only Z/LEZ/LTZ be implemented, the other forms can swap register operands
+   * although destructive selects, which I prefer to call moves, need all conditions
+* occasionally but rarely consider definitions that look at different data widths 8/16/32/64 bits
+* realize they are instruction encoding challenged if they have 16 or 32 bit instructions
+* decide that they're only going to implement one 
+   * decide that they don't need to have different mnemonics like CSEL.Z/NZ or CSEL.LT0/GE0 since there is only one form, so they will just call it CSEL
+but eventually somebody makes a good enough case for one of the alternate selection conditions, so then you end up with one class of condition being "naked" CSEL, and the others indicated by different mnemonics. 
+~~~
+    CSEL rd := IF rs3 != 0 THEN rs1 ELSE rs2
+
+    CSEL.LTZ rd := IF rs3.msb THEN rs1 ELSE rs2
+    CSEL.LEZ rd := IF rs3.msb THEN rs1 ELSE rs2
+~~~
+
+GLEW OPINION: plan for this. Even if you choose only one form of condition, making the assembly mnemonic work if other conditions are added. E.g. don't say CSEL, say instead CSEL.Z/NZ (Z/NZ syntactical sugar for reversing the operands). 
+
+The best you can hope for is that the conditions are indicated by modifiers on the original opcode. Unfortunately, that's my style, whereas many companies just concatenate letters like CSEL, CSELLZ, CSELGZ. CSELZ not to be confused with CSELLZ.
+
+
+
+(I often wonder how many bugs in programs have been created by assembly mnemonics that look excessively similar and confusing.)
+
+
+
 ## CMOV - conditional move
 
 I prefer to use CMOV for conditional that destroy a source/destination operand. One might be forced to do this because of instruction encoding format, e.g. x86 CMOV
@@ -96,63 +140,84 @@ WLOG the example uses the NZ nonzero condition
              IF 0 != rM.byte[j] THEN rd.byte := tmp.byte[i]
 ~~~
 
-## Where and what the conditions?
-Many instruction set proposals argue about exactly what conditions should be tested. Especially those the test register values.
-* zero / nonzero
-  * requires ORing all bits
-  * C compatible
-* most significant bit / sign bit
-  * essentially a <0 test, assuming the operand is signed
-  * single bit
-* least significant bit
-  * i.e. parity
-  * single bit
-* all 0s / all 1s
-  * multi-bit
-  * "compatible" with [[AND-ANDNOT-OR implementations of conditional select]]
 
-Such discussions often are circular: 
-* they might start off with the C compatible Z/NZ form
-* try to save hardware by going to one of the single bit forms
-* imagine that possibly they should define more than one form:
-   * the abbreviations Z/NZ, LEZ/GTZ, LTZ/GEZ apply to both register and flag conditions
-   * symmetry requires that only Z/LEZ/LTZ be implemented, the other forms can swap register operands
-   * although destructive selects, which I prefer to call moves, need all conditions
-* occasionally but rarely consider definitions that look at different data widths 8/16/32/64 bits
-* realize they are instruction encoding challenged if they have 16 or 32 bit instructions
-* decide that they're only going to implement one 
-   * decide that they don't need to have different mnemonics like CSEL.Z/NZ or CSEL.LT0/GE0 since there is only one form, so they will just call it CSEL
-but eventually somebody makes a good enough case for one of the alternate selection conditions, so then you end up with one class of condition being "naked" CSEL, and the others indicated by different mnemonics. 
+## Vector conditional select instructions
+
+In vectors, the usual question arises as to where to where the conditions come from: a vector mask, or a data register whose elements are multibit. A vector mask usually only has a single bit per element (although some machines have vector condition codes, one set per element). Multibit vector elements have the usual issues of exactly what sort of condition is tested: Z/NZ, LTZ/GEZ, LEZ/GTZ, lsb, ...
+
+Given the condition, the pseudocode is "obvious"
 ~~~
-    CSEL rd := IF rs3 != 0 THEN rs1 ELSE rs2
-
-    CSEL.LTZ rd := IF rs3.msb THEN rs1 ELSE rs2
-    CSEL.LEZ rd := IF rs3.msb THEN rs1 ELSE rs2
+    VSEL vd, vcond, vs0, vs1
+       vd.elem[i] := IF cond.elem[i]  THEN vs0.elem[i] ELSE vs1.elem[i] 
 ~~~
 
-GLEW OPINION: plan for this. Even if you choose only one form of condition, making the assembly mnemonic work if other conditions are added. E.g. don't say CSEL, say instead CSEL.Z/NZ (Z/NZ syntactical sugar for reversing the operands). 
+Q: what should this be called? 
 
-The best you can hope for is that the conditions are indicated by modifiers on the original opcode. Unfortunately, that's my style, whereas many companies just concatenate letters like CSEL, CSELLZ, CSELGZ. CSELZ not to be confused with CSELLZ.
+* VSEL (short for VSELECT), analogous to SELECT / CZSEL?
+   * I.e. vector element by element select based on a vector mask or a condition applied to another operand.
+* VMERGE
+   * RISC-V vector instruction set, apparently also Cray
+
+GLEW OPINION: I prefer VSEL for the non-source destroying version, and prefer to use VMERGE for a source destroying version, which you might be forced to do because of instruction encoding limitations 
+
+~~~
+    VMERGE vd, vcond, vs
+       vd.elem[i] := IF cond.elem[i]  THEN vs.elem[i] ELSE unchanged 
+~~~
+
+But that's just a personal, stylistic, choice.
+
+## Non-binary selections
+
+Some instruction sets support non-binary selections.
+
+E.g. if you have quite a large number of input operands  RS0..RS_n-1
+~~~
+    multiway select rd,rindx,rs0...rsN
+    rd := IF rindx == 0 THEN rs0
+          ELSIF rindx == 1 THEN rs1 
+          ...
+          ELSIF rindx == N then rsN
+          ELSE 0 /*or some other default*/ 
+~~~
+
+I'm not actually aware of anybody who supports an instruction like this very large number of such selection operands.
+
+More typically, the selection is done over one or two vector operands (albeit possibly SIMD packed vectors).
+
+This instruction might be called a register to register gather, or a lookup table instruction.
+(TBD link to RISC-V cryptography working group discussion of LUT instructions).
+It might be called a vector permute, with replications.
+
+This instruction might have only a single index and a single data register
+~~~
+    VRGATHER rd,rindx,rs
+       rd.[i] := rs.[ [rindx.[i] ] 
+~~~
+
+However, it is convenient to have two data registers that are going to be permuted, for operations such as bitblit's where you might be combining data that spans a cache line or vector register boundary
+~~~
+    VRGATHER2 rd,rindx,rs0,rs1
+       rd.[i] := concat(rs0,rs1).[rindx.[i] ] 
+~~~
+
+(TBD: MIPS SIMD Architecture.)
+
+However, such indexed access to a vector register crosses lane boundaries, in both spatial and temporal implementations. It's a nice operation to have, but element by element selection is a lot cheaper in terms of hardware.
 
 
 
-(I often wonder how many bugs in programs have been created by assembly mnemonics that look excessively similar and confusing.)
 
 
 
 
+# Examples
 
 
-
-
-
-
-
-
-# PHI database operators
+## PHI database operators
 Classically, compiler dataflow analysis often calls these operators PHI operators. (Actually, that's not quite true: PHI operators may be used to merge values from different if paths to facilitate analysis when paths converge.)
 
-# x86 CMOV conditional move
+## x86 CMOV conditional move
 Intel x86 has the CMOV conditional move instruction. Condition in the x86 flags, source/dest. I would've liked to make it a true select operation, but that's not a standard x86 instruction format.
 ~~~
    CMOV.cond RD, RS
