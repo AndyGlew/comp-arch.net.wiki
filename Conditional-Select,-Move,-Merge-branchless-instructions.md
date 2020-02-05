@@ -2,6 +2,44 @@ It is often desirable to provide instructions that eliminate branches.
 
 # Terminology
 
+## BRIEF RECOMMENDATIONS
+
+Scalar two-way select:
+* SELECT: rd = rc ? rs1 : rs0
+* CSEL: ...
+
+Vector element by element 2-way select
+* VSEL:  vd.[i] := vcond.[i] ? vs1.[i] : vs0.[i]
+
+I prefer to use the terms CMOV and VMERGE for the source destroying version
+* CMOV: rd = rc ? rs : rd
+* VMERGE:  vd.[i] := vcond.[i] ? vs.[i] : vd.[i]
+but not everybody agrees with me.
+
+I recommend that there always be a .<cond> attached to these mnemonics. Even if you think there's only two possibilities now, it is pretty common for people to add more possibilities later, especially if the conditions live in multibit elements, not just in a single bit of a mask.
+
+I prefer to think about an element size .<esz> being associated with the condition for vector versions. For SIMD packed vectors it is especially convenient if the element size is the size of what is being selected. 
+
+This gives us
+
+* [XV]SEL.<esz>.<cond>  dst.esz[i] := cond.[i] ? src1.esz[i] : src0.esz[i]
+
+Where I am using X for scalar and V for vector, loosely inspired by RISC-V. I am also using my [[compact notation for packed vectors]]
+
+Observation: if the element size is equal to one than this is equal to a bit by bit selection, even if it is done in a scalar register. Which some folks call CMIX.
+
+~~~
+    XSEL.esz=1 rd, rC, rs0, rs1
+        rd := (rC & rs1) | (~rv & rs0)
+~~~ 
+
+
+This page also talks about 
+* vector register gather operations, a.k.a. lookup table operations (LUTs), a.k.a. vector indexed permutations with replication.
+* Conditional memory operations, both fullwidth and under mask, e.g. load/store bytes under mask
+
+
+
 ## SELECT = nondestructive Boolean condition?
 
 I tend to use "SELECT" when selecting one of two operands based on a condition.
