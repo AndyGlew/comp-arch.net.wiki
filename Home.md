@@ -1,8 +1,13 @@
-Welcome to the comp-arch.net wiki! 
-
-Born again? ... Save the applause until fully resuscitated.
+Welcome to the born-again comp-arch.net wiki!  ... Save the applause until fully resuscitated.
 
 
 [[About the Comp-Arch wiki]]
 
+
+In these early days of the resuscitation, the pages will be collected essentially randomly. Eventually I will restore the original hierarchy of pages, and hopefully improve it by automation (which should be easier nowadays since I am using the git wiki with text files rather than MediaWiki).
+
+
+# Random Initial Pages
+
+[[Conditional Select, Move, Merge branchless instructions]]
 
