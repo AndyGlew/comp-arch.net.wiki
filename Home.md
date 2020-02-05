@@ -1,3 +1,8 @@
-Welcome to the comp-arch.net wiki!
+Welcome to the comp-arch.net wiki! 
 
-TBD
+Born again? ... Save the applause until fully resuscitated.
+
+
+[[About the Comp-Arch wiki]]
+
+
