@@ -35,15 +35,7 @@ However, there is a spectrum here.
 
 For example, Intel [[SMM (System Management Mode)]] could be used to do OS independent debugging, largely in software. 
 
-
-[link with 1 square brace]
-
-
-[arbitrary case-insensitive reference text]: https://www.mozilla.org
-[1]: http://slashdot.org
-[link text itself]: http://www.reddit.com
-
-
+TBD: does this GitHub wiki have any way of producing in-line links to a section at the bottom of the page that links externally? I.e. automatic local inline indirect links, rather than me having to set it up myself.
 
 # Collecting pointers to public debug information
 
@@ -52,7 +44,8 @@ I started writing this page mainly to hold links to such documents.
 * Intel [[Last Branch Records]]
    * tracing to a very limited number of internal registers ([[MSRs]])
 * Intel PT (Processor Trace) and RTT (Realtime Instruction Trace) https://software.intel.com/en-us/system-debug-legacy-user-guide-rtit-pt-trace
-   * tracing to system memory
+   * [[tracing to system memory]]
+   * TBD: to summarize and post
 
 TBD: ARM debug features
 
