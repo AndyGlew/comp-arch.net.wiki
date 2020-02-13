@@ -36,6 +36,9 @@ However, there is a spectrum here.
 For example, Intel [[SMM (System Management Mode)]] could be used to do OS independent debugging, largely in software. 
 
 
+[link with 1 square brace]
+
+
 [arbitrary case-insensitive reference text]: https://www.mozilla.org
 [1]: http://slashdot.org
 [link text itself]: http://www.reddit.com
