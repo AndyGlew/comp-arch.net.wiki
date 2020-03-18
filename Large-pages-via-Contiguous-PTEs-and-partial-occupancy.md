@@ -1,6 +1,8 @@
-Large pages can be [[structural large page]] or [[Contiguous PTE large page]].
+Large pages can be [[structural large pages]] or [[Contiguous PTE large pages]].
 
-This page discusses an issue that arises when the contiguous PTE group that forms such a [[Contiguous PTE large pages]] are inconsistent.
+This page discusses an issue that arises when the contiguous PTE group that forms such an instance of such [[Contiguous PTE large pages]] are inconsistent.
+
+(TBD: awkward text because it is awkward in this wiki to create a page that can reference by both singular and plural versions of its name.  See [[Wish: alternative syntax for wiki page names]].) 
 
 E.g. years ago I got a patent, now expired I believe, on what the RISC-V community is now calling [[NAPOT]] pages.  essentially an application of the "1 extra bit trick" that can indicate any power of two with only one extra bit.  with the NAPOT encoding any naturally aligned group of PTEs could be used to indicate a large page that need only occupy one TLB entry, given appropriate TLB indexing and tagging.  (Not: does not need to implement all powers of two: e.g. could be NAPO4, or only 1 or a few sizes.  Unused bits can be used for other purposes.)
 
