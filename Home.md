@@ -15,4 +15,4 @@ In these early days of the resuscitation, the pages will be collected essentiall
 
 [[There will always be a need for one more privilege level]]
 
-[[NAPOT PTE pages and partial occupancy]]
+[[Large pages via Contiguous PTEs and partial occupancy]]
