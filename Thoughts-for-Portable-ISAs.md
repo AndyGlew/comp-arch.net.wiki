@@ -1,4 +1,4 @@
-By "Portable ISA" I mean an Instruction Set Architecture that can be implemented on many microarchitectures. Probably with the intent of being implemented by more than one independent company or other organization.
+By [[Portable ISA]] I mean an Instruction Set Architecture that can be implemented on many microarchitectures. Probably with the intent of being implemented by more than one independent company or other organization.
 
 I distinguish 
 * a portable ISA used for software distribution
