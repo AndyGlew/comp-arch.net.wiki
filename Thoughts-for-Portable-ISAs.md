@@ -38,6 +38,15 @@ However, it also makes sense to define a limited number of _projections_ from th
 * e.g. variable length instructions - e.g, n*16-bit instructions.
 More generally, a particular embedded system may define a machine code representation that includes only the instructions it requires, possibly reducing code size by  omitting representations of unused instructions. Or... by representing the larger space of instructions in a standard wide format, say 64 or 128-bits, while also representing the most frequently used instructions in a shorter variable length format, optimized for code size, both static and dynamic.
 
+H&P tell us that all decisions in computer architecture should be driven by quantitative analysis. 
+But we can only do quantitative analysis when we have a set of candidates to evaluate. 
+In some ways, what I am proposing is that the unconstrained portable ISA support a very large number of "reasonable"
+instructions. Quantitative analysis should be used to choose which parts of the unconstrained portable ISA should be projected into a particular machine ISA, dependent on workload, HW costs, etc.  For that matter, I am also proposing a framework by which extremely workload dependent projections can be made, and still have a chance of portable tools being able to operate on these idiosyncratic and tightly encoded machine code representations.
+
+Terminology: I may say un/less-constrained portable ISAs rather than "the unconstrained portable ISA, or the less constrained varieties such as those with instructions 128-bits wide.
+
+## Register File Based
+
 I will assume a register based ISA, not stack based or memory based. Since most modern machines are register based.
 
 "Register" => storage for a given number of bits.  Distinct from memory.  Typically not shared. Typically not indirectly addressed.
@@ -151,23 +160,68 @@ I.e. SIMD with a conceptual lane thread, SIMT between.
 Although there is value in a SIMT aware compiler adjusting number of threads / lane width per physical vector register as element width changes.
 
 
+## Vector Operation Combinatoric Explosion
 
+Vector operations tend to be hard-pressed to fit within a small 32-bit fixed width instruction encoding.
 
+* Starting with vector-vector operations
+    Vd.n[i] := VOP( Vs1.n[i] + Vs2.n[i] )
+* then memory operations - unit stride, stride N, scatter/gather
+* then masks
+    Vd.n[i] := VOP( Vs1.n[i] + Vs2.n[i] )  IF Vmask.cond[i]
+    * sometimes both input and output masks, sometimes more than one input mask, as described above
+* then reductions 
+* then prefixes
+    Vd.n[i] := SUM( Vs1.n[j] )  j = 0..i
+* then 2x widening operations
+   * packed SIMD
+      * HI/LO forms (lane crossing, if overlaid)
+         LO: Vd.2n[i] := Vs1.n[i]+Vs2.n[i] + Vs1.n[i]+Vs2.n[i] 
+         HI: Vd.2n[i] := Vs1.n[i+h]+Vs2.n[i+h] + Vs1.n[i+h]+Vs2.n[i+h] wherre h = VLEN/2/n 
+      * Even/Odd forms (non-lane crossing)
+          Vd.2n[i] := Vs1.n[2j+eo]+Vs2.n[2j+eo] + Vs1.n[2j+eo]+Vs2.n[2j+eo] where eo = 0,1
+* then 4x widening
+then ...
 
+RISC-V's approach to the combinatoric explosion is to express vector instructions in terms of a SEW (Standard Element Width), requiring changes to the control register holding SEW as operand width changes. Some instructions have operand EEW (Effective Element Width) expressed as scalings of the global SEW. Similarly for LMUL (length multipliers).  Essentially this amounts to creating a variable length instruction encoding for vectors, but even more so:  the same code may be interpreted operating on different data widths, if SEW and LMUL are set to different values on different paths that branch on shared code.
 
+RISC-V's predecessors used a polymorphic register file...
 
+While I understand the motivation for RISC-V's SEW/LMUL instruiction encodings
 
+IMHO it should be rejected for the unconstrained ISA, and for the wider ISAs like 128-bits.  These less constrained projections should may explore SEW/LMUL techniques.
 
+The unconstrained portable ISA should support many of these, with explicit data widths  - indeed, a good argument for being able to represent vector instruction as FOR-ALL loops across vector elements where the computations are open the vector elements, possibly textual, in the unconstrained form.n Many can be supported in the wider instruction formats - e.g,. 128-bit vector instructions.
 
+## Classic vectors vs SIMD packed vectors
 
+Early vector machines like the BSP and CDC where memory-to-memory. Although the vector lengths might be parameterized, the vector operands tended to have the same number of elements.
 
+The Cray-1 is the prototypical vector register machine, with 8 vector registers, each of 64 64-bit elements.  Narrower 32-bit data was typically loaded one 32-bit value per 64-bit vector element => we can consider the vector registers as having the same number of elements no matter the data type. Other vector ISAs inspired by the Cray machines, such as the Gould NP1 were even more explicit in this regard. However, smart programmers were sometimes able to perform computations on 2 32-bit values packed into a single 64-bit vector element, and so on.
 
+SIMD packed vector instructions, such as Intel MMX, SSE, etc. turned this around:  instead of a fixed number of elements per vector register, a "packed SIMD register" was a fixed number of bits, interpreted as a different number of elements according to data type.
 
+SIMD packed vectors require more instructions to pack and interleave data of different widths.  Typically the physical vector width is smaller - 64b/MMX, 128b/SSE, then 256 and 512, vs 64x64=4K bits for the Cray-1 and many GPUs. There is a temptation to provide operations that cross the smaller data widths.
 
-However, the 
+Compilers for vector machines (both classic and packed) strip-mine vector loops into physical register sized chunks.  Obviously easy for homogeneous data widths.  Scaled addressing modes are particularly convenient, allowing the same counter to be used for different data widths.  Classic and packed diverge for mixed data widths: classic widens into uniform number of elements, whereas packed tends to load a fixed number of bits, unpack and shuffle to alogn for vector-vector elements.
 
+IMHO an un/less-constrained vector ISA should support both approaches. It should have widening and narrowing loads and stores, to permit fixed number of vector elements, variable width in memory, aligned same width in registers, aligned in corresponding vector elements.  But it should also allow fixed number of bits operations. Indeed, there is not much difference for the computational instructions, except wrt vector masks as mentioned above.  Packed tends to require vector mask predicates at the smallest data width.
 
+While it would seem that packed vector ISAs require more data shuffling, I believe this is a red herring. First, in my experience all vector ISAs must be careful sliding down the slippery slope of inter-element computations.  First prefixes, then nearest neighbour - or maybe in the opposite order.  Second, packed vector ISAs tend to provide more shuffling operations (a) if they lack widening loads and narrowing stores, for vector-vector corresponding element operations, and (b) because packed vector ISAs at first tended to have relatively narrow physical vector widths. 64/MMX, 128/SSE1... On such relatively narrow widths, permutations are possible.  However, as physical vector widths grow to 512 bits and beyond, long distance permutations are increasingly impractical.
 
+Therefore, IMHO define a lane width - say 128-bits.   Allow a reasonable set of permutations within this lane wiodth, but strongly resist beyond.
 
+128-bits seems to me to be reasonable as a maximum architectural lane width, since 64x64=128 bit multipliers are common - might as well use the full width, beneficial for crypto, as well as complex arithmetic on pairs of FP64 values. Possibly 4xFP32 elements as are common in graphics, although those are usually planar.  Tiles: 2x2x32, 4x4x16, ...
 
+The un/less constrained portable ISA should support lane widths of 16/32/64/128-bits - although fir the mnost part there are no special instructions for the narrower lane widths. Imple,entations may constrain the lane widtyhs supported.   IMHO it is unreasonable in general to require a JITter to adapt code that exploits a 128-bit wide lane width to a 32-bit narrow lane width - so the distribution format should indicate it.  Projections to compact machine code may take advantage of reduced encoding pressure for narrower lane widths.
 
+A third reason for the proliferation of shuffles is the RISC 2-input 1-output straightjacket. Many permutations, even when restricted to within a 128-bit lane, are ofg the form `concat(vs1,vs2) permute ...`, and are not amenable to srcdest form.   
+It would be nice if the unsconstrained portable ISA could reflect an arbitrary permutation within the lane. It *is* possible to express an arbitrary permutation of the 8 bytes of a 64-bit number as an 8x8 bit matrix; more compactly, only 6 bits are required to specify each byte. Or 16x7 bits per element for a 128-bit lane.   Therefore, the portable ISA should support byte granular permutations within a lane upto 128 bits. There's even room to encode zero / sign extension. 
+
+This works for a permutation contained in a 128-bit register.  Frequently a scalar register - except for the most part scalar registers are only 64-bits wide, necessitating a register pair, even more RISC hostile.  (The un/less-constrained portable ISA should allow any 128-bit vector "element" to be used as a scalar - natural for packed vectors, doable by concatenating classic vector elements.)
+
+It even works when the permutation is different in each 128-bit lane. As may be needed for packed data elements that is not a nice power of two. Although that requires cross-lane data movement, and in my experience that is often obviated by good scatter/gather support.
+
+If the permutation is constant, known at compile time... most ISAs do not support the 64-bit or 128-bit constants necessary to express permutations in 128-bit lanes. Or even 32-bit constants.  Note that even 128-bit wide instructions are challenged to provide 128-bit byte permutation constants.   Nevertheless, the unconstrained variable instruction length portable ISAs should support constants this wide.   (In general, efficient constant support is important.)  Particular patterns (like the various packs, unpacks, and shuffles) correspond to particular instances of these wide constants - and may be provided narrower encodings for the more constrained ISA projections.  
+
+(The un/less constrained vector ISA should support long-distance data movement - but mostly in the form of vector register-register permutations.  Common patterns would be hardwired.  Which is basically a handwave over the proliferation of shuffle and pack instructions.)
