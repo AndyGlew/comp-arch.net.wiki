@@ -23,5 +23,5 @@ or I suppose  CONDITIONAL_BSWAP...
 
 Related:
 
-[[Byte Address Invariant Endianness Versus Word Data Value Invariant Endianness]]
+[[Byte Address Invariant Endianness versus Word Data Value Invariant Endianness]]
 
