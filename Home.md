@@ -19,4 +19,7 @@ In these early days of the resuscitation, the pages will be collected essentiall
 
 [[Thoughts for Portable ISAs]]
 
-[[Convert to Specified Endianness]]
+[[Endianness related Topics]]
+* [[Convert to Specified Endianness]]
+* [[Byte Address Invariant Endianness versus Word Data Value Invariant Endianness]]
+* [[Endianness means that Packed Vector ISAs must specify Element Width]
