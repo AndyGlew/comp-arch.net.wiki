@@ -29,3 +29,6 @@ In these early days of the resuscitation, the pages will be collected essentiall
 * [[fixed #bits vs fixed #elements vector ISAs]]
 
 [[Negative Offsets, Indexes, and Counters]]
+
+Breaking out of the RISC 3-register, 2-input 1-output straitjacket
+* [[load instructions that write more than one register]]
