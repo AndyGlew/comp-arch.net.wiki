@@ -24,6 +24,8 @@ In these early days of the resuscitation, the pages will be collected essentiall
 * [[Byte Address Invariant Endianness versus Word Data Value Invariant Endianness]]
 * [[Endianness means that Packed Vector ISAs must specify Element Width]]
 
-[[Veftor ISA topics]]
+[[Vector ISA topics]]
 * [[SIMD packed vectors]]
 * [[fixed #bits vs fixed #elements vector ISAs]]
+
+[[Negative Offsets, Indexes, and Counters]]
