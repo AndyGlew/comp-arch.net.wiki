@@ -18,3 +18,5 @@ In these early days of the resuscitation, the pages will be collected essentiall
 [[Large pages via Contiguous PTEs and partial occupancy]]
 
 [[Thoughts for Portable ISAs]]
+
+[[Convert to Specified Endianness]]
