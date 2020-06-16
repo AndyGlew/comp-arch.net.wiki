@@ -17,8 +17,11 @@ I have sometimes wondered  if those if statements should be eliminated by having
 
  Better name (since BSWAP  implies that you are always doing something):   CONVERT_TO_BIG_ENDIAN, CONVERT_TO_LITTLE_ENDIAN.  generically  CONVERT_TO_SPECIFIED_ENDIANNESS.
 
- or I suppose  CONDITIONAL_BSWAP...
+or I suppose  CONDITIONAL_BSWAP...
+
 ---
 
-although this may be moot:  one of my friends, a former student intern, was in charge of the Intel bi-endian compiler, where you annotated data structures according to their endianness and the compiler injected the appropriate BSWAPs.  with good optimization, a negligible performance impact
+Related:
+
+[[Byte Address Invariant Endianness Versus Word Data Value Invariant Endianness]]
 
