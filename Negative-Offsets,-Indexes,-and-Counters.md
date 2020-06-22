@@ -1,4 +1,4 @@
-A coworker and I were discussing instructions and operations used in address formation, such as  Intel x86's  fairly general
+A coworker (Andrew Waterman) and I were discussing instructions and operations used in address formation, such as  Intel x86's  fairly general
 ~~~
 BaseReg + IndexReg<<Scale + OffsetImm
 ~~~ 
