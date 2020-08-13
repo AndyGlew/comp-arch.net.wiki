@@ -20,6 +20,17 @@ Bit positions are numbered ... well, for x86 with bit 0 on the left, for RISC-V 
 
 ### Notation Extensions
 
+#### Non-Binary
+
+Strings of 0s and 1s encode their own length, but can be  long.
+
+Hex and octal numbers  encode their own links only if multiples of 4 or 8, respectively.
+
+fieldname:length=nonBinaryNumber, e.g. opex:5=0x1F <=> opex=11111
+
+Handles hex, octal, decimal,  and whatsoever formats you use: 0x[0-F]+, H[0-f]+, 0[0-7]+, [0-9]+. for decimal, whatever.
+
+
 #### Macros
 I usually use this in combination with a macro preprocessor, originally CPP, so that  common patterns like rd:5 can be abbreviated.   occasionally I have written a customized  macro preprocessor to handle notation extensions such as...
 
@@ -35,7 +46,7 @@ And alternatives can be coordinated by labels, so that  {L:a,b}{x,y}{L:A,B} => a
 
 These notations are useful  when the encodings do not form Boolean cubes - when there are holes cut out
 
-### Expressions and Constraints
+#### Expressions and Constraints
 
 E.g. CMO.UR 000.rd:5.rs2:5.rs1:5 with rd==rs1 and rd!=0
 
@@ -57,6 +68,32 @@ The bitstring patterns  do not need to be restricted to  bits from the instructi
 #### Register and Other non-Instruction Encodings
 
 These notations can be used to describe CSR encodings, ...
+
+#### Historical Alternative Notations
+
+From time to time a pleasant alternative notation is reinvented:
+* ADD 0000ddddaaaabbbb
+* with spaces ADD 0000 dddd aaaa bbbb
+Associated with pseudocode rd := ra + rb
+
+
+Basically, the register name rX corresponds to bits that contain X it the bistring.
+
+This is especially nice when tables of appropriate width can be created.
+
+Compare to equivalent in my now more common notation
+* ADD 00.rd:5.ra:5.rb:5
+* or with macros ADD 00.rd.ra.rb
+
+I tend to use the latter notation more often nowadays because it scales better:
+* fieldnames  can be more than a single letter
+* punctuation improves readability - and if you use the 00.ddd notation, punctuation destroys alignment if formats are variable
+* fieldnames like r0 and r1 are supported
+
+
+
+
+
 
 
 ## RISC-V instruction encoding metadata
