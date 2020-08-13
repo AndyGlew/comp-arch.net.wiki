@@ -32,3 +32,5 @@ In these early days of the resuscitation, the pages will be collected essentiall
 
 Breaking out of the RISC 3-register, 2-input 1-output straitjacket
 * [[load instructions that write more than one register]]
+
+[[Instruction Encoding Notation]]
