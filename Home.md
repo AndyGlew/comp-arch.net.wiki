@@ -34,3 +34,10 @@ Breaking out of the RISC 3-register, 2-input 1-output straitjacket
 * [[load instructions that write more than one register]]
 
 [[Instruction Encoding Notation]]
+
+
+## Possibly useful references and collections of links
+
+* [Mark-Himelstein's-RISC-V-information-links-spreadsheet](https://software.intel.com/content/www/us/en/develop/articles/intel-xeon-processor-scalable-family-technical-overview.html)
+
+
