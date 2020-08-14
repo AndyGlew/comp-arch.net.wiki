@@ -9,6 +9,8 @@ In these early days of the resuscitation, the pages will be collected essentiall
 
 # Random Initial Pages
 
+## Technical
+
 [[Conditional Select, Move, Merge branchless instructions]]
 
 [[Debugging]]
