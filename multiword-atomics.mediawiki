@@ -1,0 +1,39 @@
+It is by now mostly understood 
+that it is desirable
+for instruction set architectures that contain support for atomic operations like CAS and LL/SC 
+to support not just versions that operate on one address/pointer size word in memory
+but also multiple such words.
+
+But see [[#Folks who dislike >w atomics]]
+
+
+
+== 2W -  Two Adjacent Locations ==
+
+Typically, two such  adjacent words.  As I summarize it
+* W+v -  one  address/pointer sized word in memory,  where v is  large enough for a version
+**  however, because W is typically a power of two, this gets rounded up to 2W
+**  however, if you are willing to steal upper bits of a pointer (and possibly lower bits), you can get away with a single W
+* 2*W -  to address/pointer size the words in memory,  for special cases of doubly linked list
+* PA or PTE_SIZE -  the size of a page table entry,   typically the physical address width
+** 2W  when the virtual address is held in a smaller container than the physical address,  e.g. transitioning from 32-bit to 64-bit machines 
+
+== >2W -  More Than Two Adjacent Locations ==
+However,  more than two  adjacent  address/pointer/word size locations  may be  desirable in the following situation:
+*  e.g. a 64-bit system (with 128 bit atomics and/or LL/SC)
+* but with a 32-bit  processor used as an I/O accelerator
+
+64-bit processors are more expensive than 32-bit processors.  Accelerators often have simple/cheap management processors.  but if these processors need to share memory with 64-bit processors that use 128 bit atomics, there must be a way.
+
+While one can always build an MMIO interface to such a wider atomic, it is desirable, less hassle, more portable coat, to have instruction set support.
+
+E.g. to have a 32-bit processor support 128 bit atomics,  corresponding to two 64-bit address/pointer/word locations, or for 32-bit words.
+
+(Obviously  memory shared between such a 32-bit and 64-bit processors must be arranged so that the 32-bit processor does not need to access or address the full 64-bits.  in some ways providing such 2x2xW  support is just a convenience for the 64-bit processor, so that he can continue to think in terms of  it's addresses, and not need to adjust to the narrower addresses used by the I/O accelerator management engine.)
+
+
+== See Also ==
+
+* [[Atomics vs Load Linked & Store Conditional (LL & SC)]]
+** [[multiword atomics]]
+** [[multiword LL & SC]]
