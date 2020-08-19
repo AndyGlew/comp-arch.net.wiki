@@ -11,7 +11,7 @@ In these early days of the resuscitation, the pages will be collected essentiall
 
 ## Technical
 
-[[LL-SC - LoadLinked/Store-Conditional]]
+[[Atomics vs Load Linked & Store Conditional (LL & SC)]]
 
 [[Conditional Select, Move, Merge branchless instructions]]
 
