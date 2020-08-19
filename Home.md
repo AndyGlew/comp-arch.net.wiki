@@ -13,6 +13,9 @@ In these early days of the resuscitation, the pages will be collected essentiall
 
 [[Atomics vs Load Linked & Store Conditional (LL & SC)]]
 
+* [[multiword atomics]]
+* [[multiword LL & SC]]
+
 [[Conditional Select, Move, Merge branchless instructions]]
 
 [[Debugging]]
