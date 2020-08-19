@@ -340,5 +340,8 @@ and causes confusion with subdirectories.
 * [[Returning the old versus new value: fetch-and-add versus add-to-mem]]
 * [[atomic RMW spinloops and CISCy instructions]]
 
+* [[multiword atomics]]
+* [[multiword LL & SC]]
+
 
 
