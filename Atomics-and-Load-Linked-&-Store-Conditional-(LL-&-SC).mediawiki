@@ -319,9 +319,26 @@ guaranteed to fail if lock semantics are not desired under contention.
 E.g., a thread might work on other tasks rather than wait for the
 completion of a heavily contended locked operation.
 
+==  TechPubs / Wiki Limitations == 
+This page  uses & in its title rather than /,
+e.g. LL & SC  
+rather than  the typical LL/SC,
+because of limitations in the GitHub wiki:
+
+It does not urlencode slashes in  wiki page names.
+Slashes can be forced into  page names, but they cause problems.
+
+Furthermore,  I am editing this wiki
+by git cloning  to cygwin on Windows.
+Even if/is urlencode it on the web,
+it is not in the file system,
+and causes confusion with subdirectories.
+
 == See Also ==
 
 * [[locked versus atomic]]
 * [[Returning the old versus new value: fetch-and-add versus add-to-mem]]
 * [[atomic RMW spinloops and CISCy instructions]]
+
+
 
