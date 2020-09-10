@@ -42,6 +42,7 @@ Breaking out of the RISC 3-register, 2-input 1-output straitjacket
 
 [[Instruction Encoding Notation]]
 
+[[Permutations, Shuffles, Packs, etc.]]
 
 ## Possibly useful references and collections of links
 
