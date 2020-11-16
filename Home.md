@@ -9,11 +9,11 @@ In these early days of the resuscitation, the pages will be collected essentiall
 
 # Random Initial Pages
 
-
+- date written or updated
 
 ## Technical
 
-[[Capabilities without Special Tagged Memory]]
+[[Capabilities with and without Special Tagged Memory]] - 2020-11-16
 
 [[Atomics vs Load Linked & Store Conditional (LL & SC)]]
 
