@@ -9,7 +9,11 @@ In these early days of the resuscitation, the pages will be collected essentiall
 
 # Random Initial Pages
 
+
+
 ## Technical
+
+[[Capabilities without Special Tagged Memory]]
 
 [[Atomics vs Load Linked & Store Conditional (LL & SC)]]
 
