@@ -44,6 +44,7 @@ Franklin92 illustrates this as
 |-
 |Yupper
 |Ylower
+|-
 |Xupper
 |Xlower
 |-
@@ -55,6 +56,7 @@ Franklin92 illustrates this as
 |-
 |Yupper
 |Xupper
+|-
 |Xlower
 |Xlower
 |-
