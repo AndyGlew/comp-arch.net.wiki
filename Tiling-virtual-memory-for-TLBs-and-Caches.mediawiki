@@ -49,6 +49,7 @@ Franklin92 illustrates this as below (I have added the base address field):
 |Xupper
 |Xlower
 |-
+|
 |-
 !colspan="5"|Tiled virtual address
 |-
