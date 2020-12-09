@@ -37,8 +37,9 @@ To tile an address, whether physical or virtual, one typically swaps two bitfiel
 
 Franklin92 illustrates this as
 {| border="1" style="border-collapse:collapse"
-!colspan="6"|Untiled virtual address
+!colspan="5"|Untiled virtual address
 |-
+!rowspan="2"|Base
 !colspan="2"|Yaddr
 !colspan="2"|Xaddr
 |-
@@ -48,8 +49,9 @@ Franklin92 illustrates this as
 |Xlower
 |-
 |-
-!colspan="6"|Tiled virtual address
+!colspan="5"|Tiled virtual address
 |-
+!rowspan="2"|Base
 !colspan="2"|Tile Number
 !colspan="2"|Tile Offset
 |-
