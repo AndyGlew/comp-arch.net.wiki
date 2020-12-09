@@ -35,12 +35,11 @@ Tiling can be made more generally useful by performing in on virtual addresses, 
 
 To tile an address, whether physical or virtual, one typically swaps two bitfields of the address.
 
-Franklin92 illustrates this as below (I have added the base address field):
+Franklin92 illustrates this as below:
 
 {| border="1" 
-!colspan="5" |Untiled virtual address
+!colspan="4" |Untiled virtual address
 |- 
-!rowspan="2"|Base
 !colspan="2"|Yaddr
 !colspan="2"|Xaddr
 |- 
@@ -51,9 +50,8 @@ Franklin92 illustrates this as below (I have added the base address field):
 |-
 |
 |-
-!colspan="5"|Tiled virtual address
+!colspan="4"|Tiled virtual address
 |-
-!rowspan="2"|Base
 !colspan="2"|Tile Number
 !colspan="2"|Tile Offset
 |-
@@ -64,6 +62,67 @@ Franklin92 illustrates this as below (I have added the base address field):
 |-
 |-
 |}
+
+I extend this as follows:
+
+{| border="1" 
+!colspan="7" |Untiled virtual address
+|- 
+!rowspan="2"|Base
+!colspan="2"|Yaddr
+!rowspan="2"|...
+!colspan="2"|Xaddr
+!rowspan="2"|...
+|- 
+|Yupper
+|Ylower
+|Xupper
+|Xlower
+|-
+|
+|-
+!colspan="7"|Tiled virtual address
+|-
+!rowspan="2"|Base
+!colspan="2"|Tile Number
+!rowspan="2"|...
+!colspan="2"|Tile Offset
+!rowspan="2"|...
+|-
+|Yupper
+|Xupper
+|Xlower
+|Xlower
+|-
+|-
+|}
+
+
+The bitfields swapped are selected according to the dimensions of the tile desired.   
+
+Swapping bitfields around the page boundary creates tiled virtual pages in the TLB.
+
+Swapping bitfields around the cache line boundary tiles cache lines.
+
+= Swap Logic for Tiling =
+
+Hardware bitfield swapping within addresses (virtual or physical) is straightforward. 
+
+It is similar to the hardware address transformation required for pointer masking. 
+E.g. as has already been proposed for RISC-V.
+
+However, any such address transformation worsens critical paths.  
+
+TBD: discuss which transformations can be implemented where in pipeline - e.g,. before access to a PIPT cache, after, etc.
+
+= Tiling Parameter Storage  =
+
+
+
+ 
+
+
+
 
  
 
