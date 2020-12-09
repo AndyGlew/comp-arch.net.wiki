@@ -35,7 +35,8 @@ Tiling can be made more generally useful by performing in on virtual addresses, 
 
 To tile an address, whether physical or virtual, one typically swaps two bitfields of the address.
 
-Franklin92 illustrates this as
+Franklin92 illustrates this as below (I have added the base address field):
+
 {| border="1" style="border-collapse:collapse"
 !colspan="5"|Untiled virtual address
 |-
