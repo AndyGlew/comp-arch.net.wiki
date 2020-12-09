@@ -36,7 +36,7 @@ Tiling can be made more generally useful by performing in on virtual addresses, 
 To tile an address, whether physical or virtual, one typically swaps two bitfields of the address.
 
 Franklin92 illustrates this as
-{| class="wikitable"
+{| border="1" style="border-collapse:collapse"
 !colspan="6"|Untiled virtual address
 |-
 !colspan="2"|Yaddr
@@ -44,7 +44,6 @@ Franklin92 illustrates this as
 |-
 |Yupper
 |Ylower
-|-
 |Xupper
 |Xlower
 |-
@@ -56,7 +55,6 @@ Franklin92 illustrates this as
 |-
 |Yupper
 |Xupper
-|-
 |Xlower
 |Xlower
 |-
