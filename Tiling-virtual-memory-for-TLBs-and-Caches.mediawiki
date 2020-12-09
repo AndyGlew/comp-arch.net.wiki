@@ -31,7 +31,7 @@ Tiling can be made more generally useful by performing in on virtual addresses, 
 (Or, similarly, by making the OS aware of physical memory ranges that can be tiled, so that the OS can map virtual address pages to it.  But since such physical address ranges are restricted, both in memory size and tiling parameters, this is less than  generally useful.)
 
 
-= Tiling Address Trabnsformation =
+= Tiling Address Transformation =
 
 To tile an address, whether physical or virtual, one typically swaps two bitfields of the address.
 
@@ -43,7 +43,7 @@ Franklin92 illustrates this as below (I have added the base address field):
 !rowspan="2"|Base
 !colspan="2"|Yaddr
 !colspan="2"|Xaddr
-|-
+|- bgcolor="#fafeff" 
 |Yupper
 |Ylower
 |Xupper
