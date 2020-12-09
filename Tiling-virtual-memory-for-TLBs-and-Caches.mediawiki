@@ -117,15 +117,24 @@ TBD: discuss which transformations can be implemented where in pipeline - e.g,. 
 
 = Tiling Parameter Storage  =
 
+As mentioned above, tiling of physical addresses is quite common.  One or more sets of such parameters are stored with the tiling logic,  and are applied after determination that an address is  within the tiled physical address range.
 
+To perform tiling on virtual addresses,  it is natural to store the tiling parameters in entries within the page tables  that map virtual addresses to physical addresses.
 
- 
+For address  width 64,  this is approximately or six bitfields.  restrictions on the positions and width of the tiles and reduces  storage required. Nevertheless, 24 or slightly fewer bits is quite expensive to provide in a page table entry that is typically the virtual address  width.
 
+It is desirable to keep the (small 4K) leaf page table entries 64 bits.
 
+But it may be less  onerous to have larger page table entries  for intermediate nodes,   such as the next level page directory entries, that on many systems map to 512 PTEs.   this constrains the granularity of such data structures,  but that is probably acceptable if they are large arrays.
 
+Similarly,  systems create non-radix pages using  adjacent small/leaf PTEs.   e.g. the  NAPOT pages proposed for RISC-V. The  NAPOT encoding frees up bits that might be used for advanced purposes, such as tiling parameters. But there are many  customers for such bits, and there are not very many of them, so I consider it unlikely that these bits can be used for tiling parameters.
 
- 
+The number of bits required for tiling parameters in the page table entries can be reduced by a level of indirection. E.g. a 4 bit field pointing to a table of 16 tiling parameter entries. 
+
+Note that the tiling parameters, i.e. the bitfield locations to BSWAP, must be stored both somewhere in the page tables, and also in TLB entries.
+
 
 = References = 
 
-* James Franklin, Kodak: "Tiled Virtual Memory for Linux", Summer '92 USEnix, pp 99-, https://www.usenix.org/legacy/publications/library/proceedings/sa92/franklin.pdf
+;[Franklin92]
+:James Franklin, Kodak: "Tiled Virtual Memory for Linux", Summer '92 USEnix, pp 99-, https://www.usenix.org/legacy/publications/library/proceedings/sa92/franklin.pdf
