@@ -39,7 +39,7 @@ Franklin92 illustrates this as below (I have added the base address field):
 
 {| border="1" style="border-collapse:collapse" bgcolor="#000000" 
 !colspan="5" |Untiled virtual address
-|-
+|-bgcolor="#fafeff" 
 !rowspan="2"|Base
 !colspan="2"|Yaddr
 !colspan="2"|Xaddr
