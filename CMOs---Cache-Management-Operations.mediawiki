@@ -21,7 +21,7 @@ Risky CMOs
 ** [[Invalidate Discarding Dirty]], e.g. DCBI
 ** [[Allocate without Cache Miss]], e.g. DCBA
 
-** [[Use cases for Invalidate]]
+** [[Use Cases for Invalidate]]
 
 ** [[Security Model Distinction between DCBI and DCBA]]
 
