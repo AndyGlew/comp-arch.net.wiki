@@ -9,7 +9,7 @@ Both have security holes in that they can expose  data belonging to  other privi
 
 But the ways in which this can happen give them significantly different security properties:
 
-==  securing INVALIDATE/DISCARD ==
+==  Securing INVALIDATE/DISCARD ==
 
 INVALIDATE/DISCARD  throws out clean or dirty data in the caches. I.e. it can only expose values that were in that same (physical) line.
 This is a security hole if a memory buffer was allocated to one process, which may have stored secrets in it, and then deallocated from that process and reallocated to a new process - If the operating system performing such a reallocation did not zero and then cache flush the memory buffer.
