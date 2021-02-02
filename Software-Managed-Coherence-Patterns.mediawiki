@@ -7,7 +7,7 @@ __TOC__
 
 == Producer/consumer ==
 
-===  consumer thread -  e.g. non-coherent DNA writes ===
+===  consumer thread -  e.g. non-coherent DMA writes (disk reads) ===
 
   P:  flush dirty data  in buffer that will write to (to prevent overwriting)
   P:  signal  I/O device or other thread to start writing
@@ -36,7 +36,7 @@ INVD/DISCARD  can have performance advantages over  FLUSH/WBINVD and  CLEAN/WB  
  
 
 
-=== producer thread, ===
+=== producer thread, e.g. Non-coherent DMA reads =>  disk writes ===
 
      P: Writes data
      P:  flush dirty data
@@ -50,6 +50,17 @@ INVD/DISCARD  can have performance advantages over  FLUSH/WBINVD and  CLEAN/WB  
 
  I have omitted cache flushes that the receiver needs to do, since they  are implied by the consumer example above.
 
+== TBD:  flesh out  variants of these examples ==
 
+e.g. thread to thread
 
+e.g.  where special volumes, e.g.  software breakpoint instructions for I/D coherence, 
+or  signaling/trapping NaNs for floating-point data, are used to optimize some cases.
 
+(IMHO  these are essentially equivalent to spinning on a flag or waiting for an interrupt or other signal, but it is worth pointing them out)
+
+e.g.  memory ordering operations required, such as fences and/or load.acquire/store.release
+
+discuss performance trade-offs
+
+(note that  RISC-V, lacking data value dependent traps,  cannot use tricks such as NaNs that trap.)
