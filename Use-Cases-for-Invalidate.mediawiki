@@ -12,7 +12,8 @@ The difference between these two cases is mostly in  what mode the software usin
 
 ==  Privileged System SW Invalidate Discarding Dirty ==
 
-Embedded  processor for I/O device/ appliance application,  we are typically working on the standard  non-coherent I/O
+Embedded  processor for I/O device/ appliance application,  we are typically working on the standard  non-coherent I/O.
+See [[Software Managed Coherence Patterns]], e.g.:
 
      1. P: flush dirty
      2. P: start non-coherent I/O
