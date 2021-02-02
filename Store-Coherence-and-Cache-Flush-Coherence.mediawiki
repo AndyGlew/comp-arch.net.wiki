@@ -21,7 +21,11 @@ If the INVAL.I  instruction takes an address, INVAL.I(addr),  then you have alre
 The main difference is how often you perform such multiprocessor coherence operations: every store, or much less often when you explicitly do cache flushes.  This can affect performance and power,
 
 Some processors  provide the ability for one processor to invalidate somebody else's instruction cache,  but only on a whole cache basis. 
-I might be willing to  say that this is 
+I might be willing to  say that this  is different enough that you should not call these coherent multiprocessor I/D caches.
+
+Note: It is reasonable for a processor executing its own INVAL.I,  whether by address or whole cache,  to invalidate its own I cache lines.
+It is similarly reasonable for a processor to not invalidate its own I cache lines on  its own stores.
+IMHO it is less a reasonable for a processor executing INVAL.I(addr)  to invalidate other processors I cache lines, because that requires a mechanism for incoming bus operations to be directed not just to the data cache coherency mechanism, but also to the I cache coherency mechanism. Which, as I say above,  is basically the mechanism that you need to  implement multiprocessor I/D coherency on stores. Such an INVAL.I operation is quite likely to be more expensive than data cache side operation,  especially since the I-cache is frequently referenced every cycle, whereas the D cache may have idle cycles allowing single ported tags to be interrogated for bus traffic.
 
 ==  invalidate D cache lines in remote processors ==
 
