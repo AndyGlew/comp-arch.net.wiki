@@ -1,0 +1,55 @@
+Software managed coherence may involve  processor thread to thread interactions,  or interactions between processor and non-coherent I/O  devices.
+The main difference is that the level of interaction, what I call the POC (Point of Coherence)  may be different according to the participants that are involved.
+
+For that matter, software manage coherence may include different types of caches, even on the same assessor, that are not coherent. The most common examples  of that are I-caches that are not coherent with  data writes on the same processor, whether to add D cache or writethrough/
+
+__TOC__
+
+== Producer/consumer ==
+
+===  consumer thread -  e.g. non-coherent DNA writes ===
+
+  P:  flush dirty data  in buffer that will write to (to prevent overwriting)
+  P:  signal  I/O device or other thread to start writing
+  I/O:  non-coherent DMA write
+  I/O:  signal processor that write is complete (e.g. interrupt)
+  P:  receive signal that write is complete
+  P:  flush possibly stale data
+  P:  access the data written by the I/O device
+
+Thread to thread interaction is similar,  replacing I/O device by another thread or processor.
+
+Probably the most general case as the "flush and dirty data operation"  being a  FLUSH, aka WBINVD ( write back invalidate)  operation, that evicts/writes out dirty lines to the point of convergence tween the processor and I/O, POC(P,IO),  and also  and validates clean data.
+
+However, the "flush dirty data"  operation might also be an  CLEAN  operation,  that evicts or writes out dirty lines, but which does not invalidate clean data -  Relying on "flush stale"  later perform that task.
+
+Flush dirty data might not  be necessary  if it can be guaranteed that there is no dirty data in the cache
+*  E.g. if a  writethrough cache
+* e.g. if software can guarantee that the memory buffer affected  has never been written by threads or agents or direct cache injection so that there is no dirty data in the cache
+
+The "Flush stale data"  operation may also be a FLUSH/WBINVD operation,  that leaves invalid data behind.
+evicting/writing back dirty data should not be a problem, as long as the software is correctly not writing to it while there is a chance that a non-coherent I/O device or other thread is writing to it. I.e., if "flush stale data" encounters a dirty line, that is an error.
+
+"Flush stale data"  may also be an INVD/DISCARD operation, that validates the line without writing back any dirty data.   For that matter, "flush dirty data" may also be an INVD/DISCARD operation, If it is guaranteed that the I/O device or other thread will overwrite all lines concerned, or that the consumer does not need to look at the contents of any such lines that are not  overwritten by the I/O device/other thread.
+
+INVD/DISCARD  can have performance advantages over  FLUSH/WBINVD and  CLEAN/WB  operations:  eliminating bus traffic  by avoiding unnecessary  writebacks, and can operate faster, on larger blocks, on many caches (e.g. sector).
+ 
+
+
+=== producer thread, ===
+
+     P: Writes data
+     P:  flush dirty data
+     <---  typically some fence is required here, e.g. W-W
+     P:  signals I/O device or other thread
+     I/O:  receives signal or reads flag
+     <---  typically some fence is required here, e.g. T-R
+     I/O:  reads data
+     I/O: signals complete
+     P:  may now reuse the
+
+ I have omitted cache flushes that the receiver needs to do, since they  are implied by the consumer example above.
+
+
+
+
