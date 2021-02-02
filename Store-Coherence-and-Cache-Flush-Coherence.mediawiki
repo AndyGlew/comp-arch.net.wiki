@@ -6,7 +6,7 @@ and cache coherent on CMOs like cache flush.
 E.g. they might say that an instruction and data cache are not coherent on every store.
 That  a store by processor P1 will not necessarily affect  P1's instruction cache, let alone other processors'  instruction caches.
 
-But they might assume that there is instruction,  let's call it INVAL.I,  that  all such processors' instruction caches when any of them  execute INVAL.I.
+But they might assume that there is instruction,  let's call it INVAL.I,  that invalidates all such processors' instruction caches when any of them  execute INVAL.I.
 
 Versus, if processor P1's INVAL.I  does not invalidate other processors instruction  caches,
 then you must do something make those other  processors execute their own INVAL.I.
