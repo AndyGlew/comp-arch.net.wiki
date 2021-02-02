@@ -13,6 +13,8 @@ In these early days of the resuscitation, the pages will be collected essentiall
 
 ## Technical
 
+[[Store coherence and Cache Flush Coherence]]
+
 [[CMOs - Cache Management Operations]]
 
 [[Here or There - personal GitHub versus RISC-V GitHub]]
