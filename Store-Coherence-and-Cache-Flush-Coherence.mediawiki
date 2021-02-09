@@ -1,3 +1,5 @@
+__TOC__
+
 Some people  place great value on the distinction between being cache coherent on every store (modulo memory ordering relaxation),
 and cache coherent on CMOs like cache flush.
 
