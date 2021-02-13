@@ -25,7 +25,7 @@ However,  more than two  adjacent  address/pointer/word size locations  may be  
 
 64-bit processors are more expensive than 32-bit processors.  Accelerators often have simple/cheap management processors.  but if these processors need to share memory with 64-bit processors that use 128 bit atomics, there must be a way.
 
-While one can always build an MMIO interface to such a wider atomic, it is desirable, less hassle, more portable coat, to have instruction set support.
+While one can always build an MMIO interface to such a wider atomic, it is desirable, less hassle, more portable code, to have instruction set support.
 
 E.g. to have a 32-bit processor support 128 bit atomics,  corresponding to two 64-bit address/pointer/word locations, or for 32-bit words.
 
