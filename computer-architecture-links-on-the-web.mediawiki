@@ -6,10 +6,10 @@ __TOC__
 
 == ARM Future Architecture Technologies program ==
 * Arm’s A-profile Future Architecture Technologies program, ... provides advanced information on unreleased versions of the architecture.
-** [[description from a TME webpage](https://community.arm.com/developer/research/b/articles/posts/arms-transactional-memory-extension-support-#:~:text=Arm's%20TME,not%20guarantee%20completion%20of%20transactions)
+** [https://community.arm.com/developer/research/b/articles/posts/arms-transactional-memory-extension-support-#:~:text=Arm's%20TME,not%20guarantee%20completion%20of%20transactions description from a TME webpage]
 ** sounds really good, if you think this is talking about ideas that may or may not become real - i.e. encouraging innovation
 ** less inspiring if it just looks like a committed roadmap, whose details need to be worked out
-** e.g. [Arm A64 Instruction Set Architecture for Future Architecture Technologies](https://developer.arm.com/documentation/ddi0602/2020-12)
+** e.g. [https://developer.arm.com/documentation/ddi0602/2020-12 Arm A64 Instruction Set Architecture for Future Architecture Technologies ]
 * e.g. [Future Architecture Technologies System Registers](https://developer.arm.com/architectures/cpu-architecture/a-profile/exploration-tools/future-architecture-technologies-system-registers)
 *** looks more like conventional ISA tracking
 * Nevertheless ARM deserves credit for tal,ing about things that may or may not be committed.
