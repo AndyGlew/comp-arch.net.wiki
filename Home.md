@@ -58,4 +58,4 @@ Breaking out of the RISC 3-register, 2-input 1-output straitjacket
 
 ## Possibly useful references and collections of links
 
-[[computer architecvture links on the web]]
+[[computer architecture links on the web]]
