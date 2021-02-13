@@ -1,11 +1,10 @@
+__TOC__
+
+== Intel Xeon ==
+
 * https://software.intel.com/content/www/us/en/develop/articles/intel-xeon-processor-scalable-family-technical-overview.html
 
-
-ARM Transactional Memory Extension (TME)
-* [ARM TME (in GEM5)](https://community.arm.com/developer/research/b/articles/posts/arms-transactional-memory-extension-support)
-* [Best effort, not guaranteed completion](https://community.arm.com/developer/research/b/articles/posts/arms-transactional-memory-extension-support-#:~:text=Arm's%20TME,not%20guarantee%20completion%20of%20transactions)
-
-ARM Future Architecture Technologies program
+== ARM Future Architecture Technologies program ==
 * Arm’s A-profile Future Architecture Technologies program, ... provides advanced information on unreleased versions of the architecture.
 ** [[description from a TME webpage](https://community.arm.com/developer/research/b/articles/posts/arms-transactional-memory-extension-support-#:~:text=Arm's%20TME,not%20guarantee%20completion%20of%20transactions)
 ** sounds really good, if you think this is talking about ideas that may or may not become real - i.e. encouraging innovation
@@ -21,11 +20,11 @@ ARM Future Architecture Technologies program
 
 
 
+== ARM Transactional Memory Extension (TME) ==
+* [ARM TME (in GEM5)](https://community.arm.com/developer/research/b/articles/posts/arms-transactional-memory-extension-support)
+* [Best effort, not guaranteed completion](https://community.arm.com/developer/research/b/articles/posts/arms-transactional-memory-extension-support-#:~:text=Arm's%20TME,not%20guarantee%20completion%20of%20transactions)
 
 
 
-
-** TME - https://community.arm.com/developer/research/b/articles/posts/arms-transactional-memory-extension-support-#:~:text=Arm's%20TME,not%20guarantee%20completion%20of%20transactions.
-* https://developer.arm.com/architectures/cpu-architecture/a-profile/exploration-tools/future-architecture-technologies-system-registers
 
 
