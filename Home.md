@@ -13,7 +13,7 @@ In these early days of the resuscitation, the pages will be collected essentiall
 
 ## Technical
 
-[[Interrupts, Exceptions, Traps... and Cross-Domain Calls]]
+[[Interrupts, Exceptions, Traps... Cross-Domain Calls and RPC]]
 
 [[Store Coherence and Cache Flush Coherence]]
 
