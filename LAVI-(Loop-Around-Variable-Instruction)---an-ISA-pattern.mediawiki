@@ -1,0 +1,211 @@
+"LAVI" is my retronym for an instruction pattern that I have seen quite a few times.
+
+LAVI = Loop Around Variable Instruction
+
+The basic idea is that you want to perform a compound action,  some might say a  CISCy action. 
+But we are RISC at heart, so we want to imagine it as a loop around some simple RISC primitive  instruction. 
+
+        initialize input state
+   loop:
+        output state <-- Simple-RISC-like-instruction(  input state )
+        IF result says  not finished THEN branch back to top of loop
+
+See section below [[#Slightly Less Abstract Pseudocode]].
+
+===  Why Variable? ===
+
+Q: what is variable about the following pseudocode example?
+
+        rN <-- start_value
+   loop:
+        rN <-- Simple-RISC-like-instruction(  rN )  //  instruction changes src/dest value
+        BNEZ rN //  continuation condition
+
+A:  nothing, if the instruction inside the loop is a simple RISC like instruction.
+
+But if it is possible  and permissible for an implementation of that instruction to perform multiple iterations of the loop,
+then the instruction might be considered to execute a variable number of iterations of the loop.
+
+Thus,  you have an instruction definition that permits  multiple implementation styles of different complexity and performance:
+* simple   single cycle or single loop iteration RISC-style implementations
+* multiple cycle or loop iteration CISC-style  implementations, whether in hardware state machines or microcode
+
+Also,  a single trap  would allow the operating system to emulate the entire loop, as opposed to trapping and emulating each of the single cycle or loop iteration instructions at a time. I.e. the LAVI pattern  supports amortizing the overhead of trap and emulate.
+
+===  Guilty Pleasure: Retronym ===
+
+I have already admitted that "LAVI" is a retronym.
+
+Well, not exactly. Loop Around Variable Instruction is one of the first, quite natural, phrases that came to mind to describe this instruction pattern.
+
+However, it bears emphasizing that it is not a loop around and instruction of variable length. And not a loop around a single RISC instruction that takes a variable number  of cycles, like a divide with early out, or even a load with cache misses.
+
+The "variable" part of LAVI refers to performing a variable amount of  architectural work.  corresponding to a variable number of iterations of the prototypical loop.
+
+I considered acronyms such as  LAVXI (Loop around Variable Execution Instruction), LAVWI ( Loop Around Variable Work Instruction), LAXVI, LAWVI.  "LAWV"  might inspire amusing jokes. But I will leave it at LAVI for now.
+
+===  LAVI examples  in the real world === 
+
+==== x86  REP MOVS  and REP STOS  block memory operations ====
+
+The Intel and AMD x86 instruction sets have REP STOS and REP MOVS  block memory operations.
+
+Actually,  the primitive instructions are STOS (STOre String) and MOVS (MOV String). The REP prefix Take the following instruction, which must be STOS or MOVS, and wraps it in a loop.
+
+ the instruction STOS  pseudocode looks like
+ 
+     store64b Mem[ %rsi ] := %rax
+     %rsi += 8 // 64 bit register  values
+
+And the repeat prefix REP performs  the loop
+
+     while %rcx != 0
+          .<--  allow interrupts
+           execute the  STOS or MOVS instruction
+           %rcs -= 1 //  decrement to counter
+
+Though the overall effect is
+
+      while %rcx != 0
+          .<--  allow interrupts
+           // start STOS  instruction
+           store64b Mem[ %rsi ] := %rax
+           %rsi += 8 // 64 bit register  values
+           // end STOS instruction
+           %rcs -= 1 //  decrement to counter
+
+which fills a region of memory of size 8*%rcx bytes, I.e. a length corresponding to the initial value of register %rcx.
+
+Similarly  REP MOVS  corresponds to
+
+      while %rcx != 0
+          .<--  allow interrupts
+           // start STOS  instruction
+           %rax <-- load64b Mem[ %rdi ] 
+           store64b Mem[ %rdi ] := %rax
+           %rsi += 8 // 64 bit register  values
+           %rdi += 8 // 64 bit register  values
+           // end STOS instruction
+           %rcs -= 1 //  decrement to counter
+
+Now, to a RISC purist STOS and MOVS may not appear to  be RISCy:
+* STOS and MOVS  have hardwired register operands,  not the traditional three arbitrary register fields of a RISC instruction set
+* STOS  might be considered  a store-and-increment instruction. 
+**  Berkeley RISC bigots might look down their nose at this
+**  but several  reasonably successful RISC instruction set like HP PA provided this
+* MOVS  looks even less like a traditional RISC instruction
+**  it performs both the load and a store
+**  and it increments two registers
+
+stipulating to this, let's move on.
+
+If you consider REP STOS and REP MOVS  to be single instructions - as  a typical x86 implementation does -  they are even less RISCy:
+* REP STOS  might be considered to correspond to  several RISC  operations
+**  primitive operations
+***  a branch at the top of the loop before anything else is done
+***  the actual store
+***  increment store address
+***  increment counter
+***  loop if not finished
+** REP STOS reads 3 registers and writes 2
+*  Similarly for REP MOVS
+**  reads for registers and writes three
+
+So in what way can REP MOVS and REP STOS be considered "loop around  variable instruction"?
+
+Well, since time immemorial these instructions have been implemented as a single microcode entry point.
+
+Circa 1992 in the Intel P6  "Fast Strings" this microcode was optimized so that it did not perform separate STOS and MOVS  operations for each value of  the counter register %rcx.  Instead the  microcode loops were optimized to perform  the largest possible loads and stores, e.g. 64-bit loads  on a machine whose integer registers were 32-bit,  even for the instructions STOSB and MOVSB  that were defined to operate a bite at a time.  furthermore the loops were unrolled and microcode, typically operating on a cache line at a time. And special micro operations were provided that used special cache protocols  operations to reduce memory traffic in ways  that were not exposed to the user level instruction set.  
+
+All of this was done preserving page-fault and other exception and interrupt semantics.
+
+In still later  implementations this original microcode of fast strings was converted into hardware state machines.
+
+Are hardware state machines excessively complicated?  Ask anyone who has designed a DMA memory copy engine. 
+
+DMA memory copy engines can be very helpful  poor performance. But it is dangerous to allow user code to  manipulate them directly. On most machines  the user must call the operating system to program the DMA engine, and unfortunately often, i.e. nearly always, it can only operate on locked down memory, and not take page-faults. This makes DMA user engines extremely nonportable, and so slow as to be seldom used. Certainly not used for every bcopy() or memcpy()  library call.
+
+The "fast strings" implementations of STOSx and MOVSx provided much of the efficiency of DMA copy engines to ordinary user code, without operating system overhead.
+
+Now, of course it is a standard initiation rite for assembly language hackers to work on their own optimized assembly code for memset() and memcpy(). I did this in my first job on a vector machine, and I am sure young programmers are doing it even now on the RISC-V vector architecture.   Such optimize code may even be more efficient than the optimized  REP STOSx and REP MOVSx instructions.    but it often cannot be by construction, when the optimized instructions use operations that are not accessible to the user instruction set, that are implementation dependent and possibly unsafe for unprivileged users.  and since memcopy  and memset are often inlined,  a new optimized library might require recompilation  Before it can be used by programs. Whereas  optimized REP MOVSx and REP STOSx   are immediately available on new hardware.
+
+DON'T GET ME WRONG:  x86 REP MOVSx and  REP STOSx are by no means  perfect. One of the purposes of this wiki page is to discuss better ISA definitions for  this sort of LAVI block memory  operation. But they are sufficient to show that the LAVI approach can be applied in real life, and get performance and code size benefits.
+
+=== Other LAVI-style Operations ===
+
+Existing machines
+*  block memory operations,  like Intel REP MOVSx and REP STOSx described above
+*  IBM  mainframe SIE (Start Interpretive Execution)  instruction that invokes virtual machines
+**  when I first looked at SIE I thought it was the ultimate CISCy instruction -  and I was a RISC  advocate
+**  eventually I realized that SIE is actually a fairly simple abstract interface, that is implemented around  RISC primitives in an LAVI manner
+
+Proposals
+*  of course, we  proposed  LAVI-style range oriented CMO (Cache Management Operation) instructions for RISC-V
+**  shot down  by committee
+**  but  still worthwhile discussing the  pros and cons
+*  TLB flushes -  effectively CMOs  on a different  type of  cache
+
+LAVIs in More Existing Machines?
+* even LL/SC,  the prototypical RISC synchronization instruction, can be considered to  LAVI
+** not necessarily the general case, which  in MIPS originally allowed as much as 4 kB of code to be inside the loop
+**  but LL/SC is often used in stylized loops  to implement the typical atomic operations like 
+***   compare and swap, which itself is often used in a loop
+***    but also things like atomic increment of a memory location, which might be used  without looping if the instruction were directly provided
+** LR/SC versus  AMOs
+***  consider that LL/SC was the original RISC-V  synchronization instruction,  
+***  but customer demand led to the introduction of AMO  atomic memory operations
+***  Each AMO can be implemented by an LR/SC spinloop
+***  but in many hardware implementations AMOs are more efficient and guarantee forward progress
+
+TBD:  I had a much longer list of LAVI style operations and existing machines, but I do not have enough marginal time to provide them right now.
+
+==  design considerations for LAVI ==
+
+* [[LAVI should be restartable and guarantee forward progress,  implying src/dst]]
+
+* [[LAVI loop at bottom or top]]
+
+* [[LAVI don't need no stinking hidden state]] -  that  that silly computer hardware architects
+
+* [[Minimizing Register Operands for LAVI]]
+**  most array operations are performed from low to high address or index
+***  most naturally for RISC-V as of 2021 this requires writing three values per loop iteration:  index, source address, and destination address
+**  if you have indexed Mem[rBase+rIndex] or scaled index memory Mem[rBase+rIndex<<scale] addressing modes
+***  then even MOVSx-style block copy  operations can get away with only writing a single register
+***  albeit reading three registers (rIndex, rSrcBase, rDstBase)
+***  and performing a load that feeds directly into a store in every iteration
+****  at least conceptually
+****  implementations taking advantage of LAVI can be more efficient
+
+
+
+TBD:  more,  More, MORE ...
+
+
+
+
+ 
+
+     
+
+=== Slightly Less Abstract Pseudocode ===
+
+
+Specifically,  for register register instructions
+
+        rN <-- start_value
+   loop:
+        rN <-- Simple-RISC-like-instruction(  rN )
+        IF not_finished(rN) THEN branch loop
+
+and  if the termination condition <code>not_finished(rN)</code>  is a test for equal to zero
+
+        rN <-- start_value
+   loop:
+        rN <-- Simple-RISC-like-instruction(  rN )  //  instruction changes src/dest value
+        BNEZ rN //  continuation condition
+
+although the terminating instruction could be   any branch like BGE, etc.
+and it might be convenient to make it an increment or decrement register  and branch instruction
+
+==
