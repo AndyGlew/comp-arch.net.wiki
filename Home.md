@@ -13,6 +13,8 @@ In these early days of the resuscitation, the pages will be collected essentiall
 
 ## Technical
 
+[[LAVI: Loop around Variable Instruction - an ISA pattern]]
+
 [[Reading 2X wide counters]]
 
 [[Interrupts, Exceptions, Traps... Cross-Domain Calls and RPC]]
