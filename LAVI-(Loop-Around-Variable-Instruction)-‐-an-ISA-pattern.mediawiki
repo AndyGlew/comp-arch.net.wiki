@@ -35,15 +35,11 @@ Also,  a single trap  would allow the operating system to emulate the entire loo
 ====  Guilty Pleasure: Retronym ====
 
 
-I have already admitted that "LAVI" is a retronym.
+I have already admitted that "LAVI" is a retronym. Not exactly. Loop Around Variable Instruction is one of the first, quite natural, phrases that came to mind to describe this instruction pattern.
 
-Well, not exactly. Loop Around Variable Instruction is one of the first, quite natural, phrases that came to mind to describe this instruction pattern.
+However, it bears emphasizing that it is not a loop around and instruction of variable length. And not a loop around a single RISC instruction that takes a variable number  of cycles, like a divide with early out, or even a load with cache misses. The "variable" part of LAVI refers to performing a variable amount of  architectural work.  corresponding to a variable number of iterations of the prototypical loop.
 
-However, it bears emphasizing that it is not a loop around and instruction of variable length. And not a loop around a single RISC instruction that takes a variable number  of cycles, like a divide with early out, or even a load with cache misses.
-
-The "variable" part of LAVI refers to performing a variable amount of  architectural work.  corresponding to a variable number of iterations of the prototypical loop.
-
-I considered acronyms such as  LAVXI (Loop around Variable Execution Instruction), LAVWI ( Loop Around Variable Work Instruction), LAXVI, LAWVI.  "LAWV"  might inspire amusing jokes. But I will leave it at LAVI for now.
+I considered acronyms such as  LAVXI (Loop around Variable Execution Instruction), LAVWI ( Loop Around Variable Work Instruction), LAXVI, LAWVI.  "LAWV"  might inspire amusing jokes. But I will leave it at LAVI for now. ... Hey, here's a fairly nice acronym: LAVIX (Loop Around Variable Instruction eXcecution). LAVIE (en rose).  LAIVX. LAIVE.  ... I wish I could make LAVA :-)
 
 ===  LAVI examples  in the real world === 
 
