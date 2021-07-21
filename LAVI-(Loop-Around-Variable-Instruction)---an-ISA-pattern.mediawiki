@@ -12,7 +12,7 @@ But we are RISC at heart, so we want to imagine it as a loop around some simple 
 
 See section below [[#Slightly Less Abstract Pseudocode]].
 
-===  Why Variable? ===
+==  Why Variable? ==
 
 Q: what is variable about the following pseudocode example?
 
