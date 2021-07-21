@@ -189,7 +189,7 @@ TBD:  more,  More, MORE ...
 
      
 
-=== Slightly Less Abstract Pseudocode ===
+== Slightly Less Abstract Pseudocode ==
 
 TBD: Why is the section link not working? 
 * [[#Slightly Less Abstract Pseudocode]] 
