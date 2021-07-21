@@ -32,7 +32,8 @@ Thus,  you have an instruction definition that permits  multiple implementation 
 
 Also,  a single trap  would allow the operating system to emulate the entire loop, as opposed to trapping and emulating each of the single cycle or loop iteration instructions at a time. I.e. the LAVI pattern  supports amortizing the overhead of trap and emulate.
 
-===  Guilty Pleasure: Retronym ===
+====  Guilty Pleasure: Retronym ====
+
 
 I have already admitted that "LAVI" is a retronym.
 
