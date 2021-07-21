@@ -193,7 +193,6 @@ TBD:  more,  More, MORE ...
 
 TBD: Why is the section link not working? 
 * [[#Slightly Less Abstract Pseudocode]] 
-* <nowiki>[[#Slightly Less Abstract Pseudocode]]</nowiki>
 
 
 Specifically,  for register register instructions
