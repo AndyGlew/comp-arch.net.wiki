@@ -171,7 +171,7 @@ TBD:  I had a much longer list of LAVI style operations and existing machines, b
 * [[Minimizing Register Operands for LAVI]]
 **  most array operations are performed from low to high address or index
 ***  most naturally for RISC-V as of 2021 this requires writing three values per loop iteration:  index, source address, and destination address
-**  if you have indexed Mem[rBase+rIndex] or scaled index memory Mem[rBase+rIndex<<scale] addressing modes
+**  if you have indexed <nowiki>Mem[rBase+rIndex]</nowiki> or scaled index memory <nowiki>Mem[rBase+rIndex<<scale]</nowiki> addressing modes
 ***  then even MOVSx-style block copy  operations can get away with only writing a single register
 ***  albeit reading three registers (rIndex, rSrcBase, rDstBase)
 ***  and performing a load that feeds directly into a store in every iteration
