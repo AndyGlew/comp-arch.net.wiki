@@ -191,6 +191,10 @@ TBD:  more,  More, MORE ...
 
 === Slightly Less Abstract Pseudocode ===
 
+TBD: Why is the section link not working? 
+* [[#Slightly Less Abstract Pseudocode]] 
+* <nowiki>[[#Slightly Less Abstract Pseudocode]]</nowiki>
+
 
 Specifically,  for register register instructions
 
@@ -208,5 +212,3 @@ and  if the termination condition <code>not_finished(rN)</code>  is a test for e
 
 although the terminating instruction could be   any branch like BGE, etc.
 and it might be convenient to make it an increment or decrement register  and branch instruction
-
-==
