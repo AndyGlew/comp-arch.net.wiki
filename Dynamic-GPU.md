@@ -6,8 +6,19 @@ Although the  early programmable shaders were essentially  simple parallel progr
 
 After yet another  project cancellation at Intel  I was permitted to make the following presentation on my thoughts about "dynamic GPUs SIMT"  in public at the UC Berkeley ParLab. Slides: [Glew at Berkeley ParLab GPU-Vector-Lane-Threading 2009-08-27-1.pdf](https://github.com/AndyGlew/comp-arch.net/blob/bd49eae3f3203598d7dcdb86b7ac7bee6432e71b/Glew%20at%20Berkeley%20ParLab%20GPU-Vector-Lane-Threading%202009-08-27-1.pdf)
 
-[[Coherent Threading]]
-[[Coherent Vector Lane Threading]]
-([[SIMT]],[[DIMT]],[[NIMT]])
+Excerpting blurbs:
+* [[Coherent Threading]]
+* [[Coherent Vector Lane Threading]]
+* ([[SIMT]],[[DIMT]],[[NIMT]])
+* Microarchitectures Intermediate Between [[SISD]] and [[MIMD Scalar]] and [[SIMD]]
 
-Microarchitectures Intermediate Between [[SISD]] and [[MIMD Scalar]] and [[SIMD]]
+I was very familiar with  "traditional" time pipeline vectors, e.g. Cray1.   as well as with vector architectures like Convex  that had multiple execution units, e.g.  2-4 adders,  but which still had to iterate those over the entire vector  length.   GPU style SIMT, however, while familiar from the point of view of vector microarchitecture, presented itself to the programmer not as a vector instruction set, but as a set of parallel threads with constraints.
+
+[[SIMT - Single Instruction Multithreaded]]   has a single program counter, and delivers the same instruction to all of a se of vector lanes.  Minor   tweaks  such that each vector lane appears to be executing an independent program.    Most notably, SIMT instruction sets often have IF, THEN, and ENDIF instructions,  which do not actually do control flow, but  which push and pop  what amounts to a vector mask that enables or disables particular vector lanes/threads. It is this manipulation of the lane mask  that  gives the programmer the feeling that each vector lane is an independent  thread of execution.
+
+The original SIMT architectures  only really supported completely independent  vector lane threads.  However, of course programmers want to have cross dependencies.  In the early SIMT architectures with cross dependencies,  a later "iteration" in a lane thread could wait for  an earlier iteration to produce a value.   but deadlock could arise if an earlier iteration  blocked waiting for a value produced by a later iteration.  This  problem had to be solved before the GPU SIMT architecture could be considered general-purpose. [[TBD:  link to SIMT deadlock solutions]].
+
+Once my thick head managed to absorb the fact that GPU SIMT was a different programming model, I naturally said "I can optimize that".  
+
+
+Natural progression:  [[SIMT -  Single Instruction Multi-Threading]], to [[DIMT - Dual Instruction Multi-Threading]] and [[NIMT - N-Instruction Multi-Threading]].   First, where a single PC  is blocked waiting for the possibly multiple threads  to complete  their single instructions:   switch to  a 2nd or an i=1..Nth PC  to initiate separate instructions.     The alternate PCs could be those obtained by emulating control flow within the SIMT programming model using vector masks.   Or they could be completely separate independent threads of control.  The former  capable of using vector lanes that  were not in use.  latter requiring pipelining to handle such  Lane conflicts,
