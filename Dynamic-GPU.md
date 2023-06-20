@@ -6,6 +6,8 @@ Although the  early programmable shaders were essentially  simple parallel progr
 
 After yet another  project cancellation at Intel  I was permitted to make the following presentation on my thoughts about "dynamic GPUs SIMT"  in public at the UC Berkeley ParLab. Slides: [Glew at Berkeley ParLab GPU-Vector-Lane-Threading 2009-08-27-1.pdf](https://github.com/AndyGlew/comp-arch.net/blob/bd49eae3f3203598d7dcdb86b7ac7bee6432e71b/Glew%20at%20Berkeley%20ParLab%20GPU-Vector-Lane-Threading%202009-08-27-1.pdf)
 
+The [[SIMT Programming Model]]
+
 Excerpting blurbs:
 * [[Coherent Threading]]
 * [[Coherent Vector Lane Threading]]
@@ -29,4 +31,12 @@ More blurbs, examples of microarchitecture techniques that might be used to impr
 *  why not a loop buffer at each lane?
 * "Rejiggering" threads between cycles of a multi-cycle Warp
 *  SIMT dispatch during idle I-fetch  while time pipelined vectors are busy
+* Rebalancing Threads between Warps
+**  2023:  as far as I know migrating threads between warps  has not been done in any real machine
+* [[Data Pattern Dependent Power Optimization with Time Pipelined Vectors]]
+* [[SIMT vector lane threading and lockstep]]  or enterprise-level reliability
+
+
+
+
 
