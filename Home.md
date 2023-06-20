@@ -1,10 +1,14 @@
 Welcome to the born-again comp-arch.net wiki!  ... Save the applause until fully resuscitated.
 
+2023-06-19: Not making much progress at all.
+
 
 [[About the Comp-Arch wiki]]
 
+2021: In these early days of the resuscitation, the pages will be collected essentially randomly. Eventually I will restore the original hierarchy of pages, and hopefully improve it by automation (which should be easier nowadays since I am using the git wiki with text files rather than MediaWiki).
 
-In these early days of the resuscitation, the pages will be collected essentially randomly. Eventually I will restore the original hierarchy of pages, and hopefully improve it by automation (which should be easier nowadays since I am using the git wiki with text files rather than MediaWiki).
+2023-06-19: Picking up again after  a lapse of >2 years?
+
 
 
 # Random Initial Pages
@@ -12,6 +16,8 @@ In these early days of the resuscitation, the pages will be collected essentiall
 - date written or updated
 
 ## Technical
+
+[[Dynamic GPU]]
 
 [[LAVI: Loop around Variable Instruction - an ISA pattern]]
 
