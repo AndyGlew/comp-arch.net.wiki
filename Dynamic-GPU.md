@@ -21,4 +21,12 @@ The original SIMT architectures  only really supported completely independent  v
 Once my thick head managed to absorb the fact that GPU SIMT was a different programming model, I naturally said "I can optimize that".  
 
 
-Natural progression:  [[SIMT -  Single Instruction Multi-Threading]], to [[DIMT - Dual Instruction Multi-Threading]] and [[NIMT - N-Instruction Multi-Threading]].   First, where a single PC  is blocked waiting for the possibly multiple threads  to complete  their single instructions:   switch to  a 2nd or an i=1..Nth PC  to initiate separate instructions.     The alternate PCs could be those obtained by emulating control flow within the SIMT programming model using vector masks.   Or they could be completely separate independent threads of control.  The former  capable of using vector lanes that  were not in use.  latter requiring pipelining to handle such  Lane conflicts,
+Natural progression:  [[SIMT -  Single Instruction Multi-Threading]], to [[DIMT - Dual Instruction Multi-Threading]] and [[NIMT - N-Instruction Multi-Threading]].   First, where a single PC  is blocked waiting for the possibly multiple threads  to complete  their single instructions:   switch to  a 2nd or an i=1..Nth PC  to initiate separate instructions.     The alternate PCs could be those obtained by emulating control flow within the SIMT programming model using vector masks.   Or they could be completely separate independent threads of control.  The former  capable of using vector lanes that  were not in use.  latter requiring pipelining to handle such  Lane conflicts.
+
+
+More blurbs, examples of microarchitecture techniques that might be used to improve SIMT...NIMT:
+*  wasted execution bandwidth because  predication used to emulate control flow in SIMT
+*  why not a loop buffer at each lane?
+* "Rejiggering" threads between cycles of a multi-cycle Warp
+*  SIMT dispatch during idle I-fetch  while time pipelined vectors are busy
+
