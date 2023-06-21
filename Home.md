@@ -19,18 +19,18 @@ Welcome to the born-again comp-arch.net wiki!  ... Save the applause until fully
 
 * [[Old Glew Presentations]]
 
-* [[Performance Monitoring Hardware Design Issues for Dynamically Scheduled Processors, 1998]]
-   * TBD: Overall discussion of [[Performance Monitoring Hardware]], [[EMON]]
+   * [[Performance Monitoring Hardware Design Issues for Dynamically Scheduled Processors, 1998]]
+      * TBD: Overall discussion of [[Performance Monitoring Hardware]], [[EMON]]
       * [[Event Counting]], [[Interrupt Based Statistical Profiling]], [[Longitudinal Profiling]]
       * [[Last Branch Records (LBRs)]]
       * etc.
 
-* [[Original MLP Memory Level Parallelism presentation at ASPLOS WACI 1998]]
-** TBD: overall discussion of [[MLP Memory Level Parallelism]]
+   * [[Original MLP Memory Level Parallelism presentation at ASPLOS WACI 1998]]
+      * TBD: overall discussion of [[MLP Memory Level Parallelism]]
 
-* [[Dynamic GPUs, including the 2009 Berkeley ParLab presentation]]
-** TBD:  overall discussion of [[Dynamic GPU architecture]]
-** TBD: [[architectures to REDUCE parallelism]]
+   * [[Dynamic GPUs, including the 2009 Berkeley ParLab presentation]]
+      * TBD:  overall discussion of [[Dynamic GPU architecture]]
+      * TBD: [[architectures to REDUCE parallelism]]
 
 [[LAVI: Loop around Variable Instruction - an ISA pattern]]
 
