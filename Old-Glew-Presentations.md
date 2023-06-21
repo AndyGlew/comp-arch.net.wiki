@@ -10,6 +10,8 @@ Note: some of these presentations by me were   saved  and placed on the web by o
 
 BTW:  I don't  mean to suggest there is any great value in my presentations. Except that at least 1 of them introduced a  concept, MLP, that  other researchers have found useful.   I have been asked for copies of these presentations on and off, especially when Google Docs has made them inaccessible.  For the most part,  academics have cited  the 1st formally published papers on these topics;  rarely have academics cited my work directly.
 
+Also: having these old presentations available on this wiki/repository encourages me to add more up-to-date wiki pages. If only  to correct things from these old presentations.
+
 * [[Old Glew Presentations]]
 
    * [[Performance Monitoring Hardware Design Issues for Dynamically Scheduled Processors, 1998]]
