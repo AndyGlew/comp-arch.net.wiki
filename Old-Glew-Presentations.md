@@ -1,6 +1,6 @@
 Although I  flatter myself  and believe that  a comp.arch wiki,  such as my  MediaWiki at DreamHost  that I hope to resuscitate here at get of  is of some value...  It has been quite a few years  since I maintained a comp.arch wiki, and in that time I have had occasional request for some of my old presentations. Particularly the MLP and dynamic GPUs/coherent threading presentations.
 
-Up to June 2023  I kept these on my Google Drive account. However, [[Google Drive/Docs/... is a good place keep public accessible documents for long term]].  Google Docs regularly has security updates, which break the URLs published. Google Docs does not really have a concept of a filename or  permanent link.
+Up to June 2023  I kept these on my Google Drive account. However, [[Google Drive/Docs/... is NOT a good place keep public accessible documents for long term]].  Google Docs regularly has security updates, which break the URLs published. Google Docs does not really have a concept of a filename or  permanent link.
 
 Hence, I have moved some of these presentations to this GitHub repository.
 
