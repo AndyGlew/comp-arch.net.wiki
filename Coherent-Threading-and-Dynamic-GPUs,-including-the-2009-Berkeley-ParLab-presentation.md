@@ -1,7 +1,7 @@
 * TBD: overall discussion of [Dynamic GPU architecture](https://github.com/AndyGlew/comp-arch.net/wiki/Dynamic-GPU-architecture)
 * TBD: [architectures to REDUCE parallelism](https://github.com/AndyGlew/comp-arch.net/wiki/architectures-to-REDUCE-parallelism)
 
-I was interested in graphics processing since nineteen eighties, but  prior to ??2000??  PC graphics processing was mostly fixed function, and frankly not very interesting.  I stopped paying attention for a few years. Circa 2005 I realized that, while I had not been paying attention, GPUs had developed a general parallel programming model, loosely called  [[SIMT -  Single Instruction Multiple Threads]]. 
+I was interested in graphics processing since nineteen eighties, but  prior to ??2000??  PC graphics processing was mostly fixed function, and frankly not very interesting.  I stopped paying attention for a few years. Circa 2005 I realized that, while I had not been paying attention, GPUs had developed a general parallel programming model, loosely called  [[SIMT -  Single Instruction Multiple Threads]] - which I call [[Coherent Threading]].
 
 [[TBD: where did SIMT come from?]] <--  Pixar?  Programmable shaders generalized?
 
