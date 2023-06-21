@@ -6,7 +6,7 @@ Hence, I have moved some of these presentations to this GitHub repository.
 
 I hope to  provide wiki pages  discussing the issues of these presentations in more detail
 
-Note: some of these presentations by me were  recorded and placed on the web by others.  TBD: provide these links.  TBD: provide way back machine links
+Note: some of these presentations by me were   saved  and placed on the web by others.  Sometimes  as class reference material, sometimes just because they were nice people (thanks!). TBD: provide these links.  TBD: provide way back machine links
 
 BTW:  I don't  mean to suggest there is any great value in my presentations. Except that at least 1 of them introduced a  concept, MLP, that  other researchers have found useful.   I have been asked for copies of these presentations on and off, especially when Google Docs has made them inaccessible.  For the most part,  academics have cited  the 1st formally published papers on these topics;  rarely have academics cited my work directly.
 
