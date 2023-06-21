@@ -18,6 +18,7 @@ Welcome to the born-again comp-arch.net wiki!  ... Save the applause until fully
 ## Technical
 
 [[Dynamic GPUs, including the 2009 Berkeley ParLab presentation]]
+[[Dynamic-GPUs,-including-the--2009--Berkeley-ParLab-presentation]]
 * TBD:  overall discussion of [[Dynamic GPU architecture]]
 * TBD: [[architectures to REDUCE parallelism]]
 
