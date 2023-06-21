@@ -9,8 +9,8 @@ I understand why this happens with Google Docs.
 I finally got tired enough of this misfeature in Google Drive to move such public files to GitHub,  to a file system where the name should not change over time  as a side effect of security updates. 
 
 Of course it will change if I  rename or relocate the files myself. No permanent links :-(  
-* No, wait: git help has permanent links. 
-* … Although apparently only for files in the "code" repository, not for the accompanying wiki pages. 
+* No, wait: git help has permanent links. :-)
+* … Although apparently only for files in the "code" repository, not for the accompanying wiki pages. :-(
    * Even though GitHub wiki pages are versioned via get just like files in the “code”  Repository. Just a different repo.
 
 [Old Glew Presentations](https://github.com/AndyGlew/comp-arch.net/wiki/Old-Glew-Presentations)
