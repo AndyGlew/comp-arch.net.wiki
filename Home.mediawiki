@@ -20,7 +20,7 @@ Welcome to the born-again comp-arch.net wiki!  ... Save the applause until fully
 * [[Old Glew Presentations]]
 
 * [[Performance Monitoring Hardware Design Issues for Dynamically Scheduled Processors, 1998]]
-** TBD: Overall discussion of [[Performance Monitoring Hardware]], [[EMON]]
+   * TBD: Overall discussion of [[Performance Monitoring Hardware]], [[EMON]]
 *** [[Event Counting]], [[Interrupt Based Statistical Profiling]], [[Longitudinal Profiling]]
 *** [[Last Branch Records (LBRs)]]
 *** etc.
